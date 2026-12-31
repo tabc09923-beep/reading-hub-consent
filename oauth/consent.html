@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; connect-src https://ppxfiqcswddmtajglybu.supabase.co https://accounts.google.com/gsi/; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
+<meta name="robots" content="noindex, nofollow">
+<title>あとで読む：接続の確認</title>
+<link rel="stylesheet" href="assets/consent.css">
+<script src="assets/config.js"></script>
+<script src="assets/supabase.js"></script>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script type="module" src="assets/consent.js"></script>
+</head>
+<body>
+<main id="app" hidden>
+  <h1>あとで読む：接続の確認</h1>
+  <p id="mode-banner" class="banner" hidden>試験用の画面です（本番のデータには届きません）</p>
+
+  <section id="step-login" hidden>
+    <p>接続を確かめるために、あとで読むアプリと同じアカウントでログインしてください。</p>
+    <div id="google-button"></div>
+    <form id="password-form" hidden>
+      <label>メールアドレス <input id="email" type="email" autocomplete="username" required></label>
+      <label>パスワード <input id="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">ログイン</button>
+    </form>
+  </section>
+
+  <section id="step-consent" hidden>
+    <p class="lead"><strong id="client-name"></strong> が、あなたの「あとで読む」の一覧に接続しようとしています。</p>
+    <dl>
+      <dt>ログイン中のアカウント</dt><dd id="user-email"></dd>
+      <dt>接続が終わったあとの戻り先</dt><dd><span id="redirect-host"></span> <span id="redirect-kind" class="tag"></span></dd>
+      <dt>求めている範囲（scope）</dt><dd><ul id="scopes"></ul></dd>
+    </dl>
+    <div id="warning" class="warning" hidden></div>
+    <label id="confirm-unknown-label" class="confirm" hidden><input id="confirm-unknown" type="checkbox"> この戻り先を自分で確かめたうえで許可します</label>
+    <p>許可すると、この相手は記事の一覧を読み、要約やメモを書き、読了・「いらない」の印を付けられます。記事の削除はできません。</p>
+    <div class="buttons">
+      <button id="deny" type="button" class="secondary">許可しない</button>
+      <button id="approve" type="button">許可する</button>
+    </div>
+  </section>
+
+  <p id="status" role="status"></p>
+</main>
+<noscript>この画面を使うには JavaScript をオンにしてください。</noscript>
+</body>
+</html>
