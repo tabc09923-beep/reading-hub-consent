@@ -1,3 +1,5 @@
+/* hidden の付いた要素は、下の display の指定より優先して隠す（本番でパスワードの欄が出ないように） */
+[hidden] { display: none !important; }
 :root { color-scheme: light dark; --accent: #2563eb; --warn: #b45309; }
 body { font-family: system-ui, sans-serif; margin: 0; padding: 1.5rem; line-height: 1.6; }
 main { max-width: 32rem; margin: 0 auto; }
